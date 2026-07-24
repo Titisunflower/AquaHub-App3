@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "AquaHub",
+    "slug": "aquahub-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "backgroundColor": "#1565C0"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.aquahub.app"
+    },
+    "android": {
+      "package": "com.aquahub.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1565C0"
+      },
+      "permissions": ["CAMERA", "READ_EXTERNAL_STORAGE", "NOTIFICATIONS"]
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "AquaHub needs access to your photos so you can attach evidence to a water issue report.",
+          "cameraPermission": "AquaHub needs access to your camera so you can take a photo of a water issue to report."
+        }
+      ]
+    ]
+  }
+}
