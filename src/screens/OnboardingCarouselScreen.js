@@ -12,30 +12,18 @@ import Animated, {
   FadeIn,
 } from "react-native-reanimated";
 import Button from "../components/Button";
+import { useLanguage } from "../context/LanguageContext";
 import { colors, radius, fonts } from "../theme/colors";
 
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList);
 
-const SLIDES = [
-  {
-    key: "report",
-    icon: "camera",
-    title: "Report water problems in seconds",
-    subtitle: "Capture a photo, describe the issue, and send it straight to WASAC.",
-  },
-  {
-    key: "track",
-    icon: "pulse",
-    title: "Track repairs in real time",
-    subtitle: "Follow every update from submission to resolution with a clear timeline.",
-  },
-  {
-    key: "manage",
-    icon: "receipt",
-    title: "Manage billing effortlessly",
-    subtitle: "See bills, payment status, and service alerts in one easy place.",
-  },
-];
+function getSlides(t) {
+  return [
+    { key: "report", icon: "camera", title: t("onboarding.slide1Title"), subtitle: t("onboarding.slide1Subtitle") },
+    { key: "track", icon: "pulse", title: t("onboarding.slide2Title"), subtitle: t("onboarding.slide2Subtitle") },
+    { key: "manage", icon: "receipt", title: t("onboarding.slide3Title"), subtitle: t("onboarding.slide3Subtitle") },
+  ];
+}
 
 function Slide({ item, index, scrollX, width }) {
   const inputRange = [(index - 1) * width, index * width, (index + 1) * width];
@@ -68,9 +56,11 @@ function Dot({ index, scrollX, width }) {
 
 export default function OnboardingCarouselScreen({ navigation }) {
   const { width } = useWindowDimensions();
+  const { t } = useLanguage();
   const [index, setIndex] = useState(0);
   const listRef = useRef(null);
   const scrollX = useSharedValue(0);
+  const SLIDES = getSlides(t);
   const isLast = index === SLIDES.length - 1;
 
   const onScroll = useAnimatedScrollHandler((event) => {
@@ -88,7 +78,7 @@ export default function OnboardingCarouselScreen({ navigation }) {
   return (
     <SafeAreaView style={styles.container}>
       <TouchableOpacity style={styles.skip} onPress={() => navigation.replace("Welcome")}>
-        <Text style={styles.skipText}>Skip</Text>
+        <Text style={styles.skipText}>{t("onboarding.skip")}</Text>
       </TouchableOpacity>
 
       <AnimatedFlatList
@@ -111,7 +101,7 @@ export default function OnboardingCarouselScreen({ navigation }) {
             <Dot key={i} index={i} scrollX={scrollX} width={width} />
           ))}
         </View>
-        <Button title={isLast ? "Get started" : "Next"} variant="mint" onPress={goNext} style={styles.nextButton} />
+        <Button title={isLast ? t("onboarding.getStarted") : t("onboarding.next")} variant="mint" onPress={goNext} style={styles.nextButton} />
       </View>
     </SafeAreaView>
   );

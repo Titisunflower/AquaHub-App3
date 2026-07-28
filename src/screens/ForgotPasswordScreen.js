@@ -7,17 +7,19 @@ import InputField from "../components/InputField";
 import Button from "../components/Button";
 import AuthShell from "../components/AuthShell";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 import { colors, radius, fonts } from "../theme/colors";
 
 export default function ForgotPasswordScreen({ navigation }) {
   const { resetPassword } = useAuth();
+  const { t } = useLanguage();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
 
   async function handleReset() {
     if (!email) {
-      Alert.alert("Missing email", "Please enter the email address you signed up with.");
+      Alert.alert(t("forgot.missingEmailTitle"), t("forgot.missingEmailMessage"));
       return;
     }
     setLoading(true);
@@ -27,11 +29,11 @@ export default function ForgotPasswordScreen({ navigation }) {
     } catch (error) {
       const code = error?.code || "";
       const message = code.includes("user-not-found")
-        ? "No account found with that email."
+        ? t("forgot.errorUserNotFound")
         : code.includes("invalid-email")
-        ? "Please enter a valid email address."
-        : "Something went wrong. Please try again.";
-      Alert.alert("Could not send reset email", message);
+        ? t("forgot.errorInvalidEmail")
+        : t("forgot.errorGeneric");
+      Alert.alert(t("forgot.errorTitle"), message);
     } finally {
       setLoading(false);
     }
@@ -39,17 +41,18 @@ export default function ForgotPasswordScreen({ navigation }) {
 
   if (sent) {
     return (
-      <AuthShell eyebrow="Check your" title="email" onBack={() => navigation.goBack()} onLogoPress={() => navigation.navigate("Welcome")}>
+      <AuthShell eyebrow={t("forgot.checkEyebrow")} title={t("forgot.checkTitle")} onBack={() => navigation.goBack()} onLogoPress={() => navigation.navigate("Welcome")}>
         <View style={styles.confirmWrap}>
           <Animated.View entering={ZoomIn.duration(500).springify().damping(12)} style={styles.successCircle}>
             <Ionicons name="checkmark" size={36} color={colors.navy} />
           </Animated.View>
           <Animated.View entering={FadeInDown.delay(150).duration(400)}>
             <Text style={styles.confirmText}>
-              We've sent a password reset link to{" "}
-              <Text style={{ fontFamily: fonts.bold, color: colors.white }}>{email}</Text>. Follow the link to choose a new password.
+              {t("forgot.confirmText").split(email)[0]}
+              <Text style={{ fontFamily: fonts.bold, color: colors.white }}>{email}</Text>
+              {t("forgot.confirmText").split(email)[1]}
             </Text>
-            <Button title="Back to log in" onPress={() => navigation.navigate("Login")} style={{ marginTop: 24 }} />
+            <Button title={t("forgot.backToLogin")} onPress={() => navigation.navigate("Login")} style={{ marginTop: 24 }} />
           </Animated.View>
         </View>
       </AuthShell>
@@ -58,18 +61,18 @@ export default function ForgotPasswordScreen({ navigation }) {
 
   return (
     <AuthShell
-      eyebrow="Reset"
-      title="your password"
-      subtitle="We'll help you get back into your account quickly."
+      eyebrow={t("forgot.eyebrow")}
+      title={t("forgot.title")}
+      subtitle={t("forgot.subtitle")}
       onBack={() => navigation.goBack()}
       onLogoPress={() => navigation.navigate("Welcome")}
     >
-      <InputField label="Email" placeholder="you@example.com" autoCapitalize="none" keyboardType="email-address" value={email} onChangeText={setEmail} />
-      <Button title="Send reset link" onPress={handleReset} loading={loading} style={{ marginTop: 12 }} />
+      <InputField label={t("forgot.emailLabel")} placeholder={t("forgot.emailPlaceholder")} autoCapitalize="none" keyboardType="email-address" value={email} onChangeText={setEmail} />
+      <Button title={t("forgot.sendButton")} onPress={handleReset} loading={loading} style={{ marginTop: 12 }} />
       <Text style={{ textAlign: "center", marginTop: 26, color: colors.muted, fontFamily: fonts.medium }}>
-        Remembered it?{" "}
+        {t("forgot.rememberedIt")}{" "}
         <Text style={{ color: colors.mint, fontFamily: fonts.extrabold }} onPress={() => navigation.navigate("Login")}>
-          Log in
+          {t("forgot.logIn")}
         </Text>
       </Text>
     </AuthShell>

@@ -4,6 +4,7 @@ import { View, Text, StyleSheet, FlatList, SafeAreaView, TouchableOpacity, Press
 import { Ionicons } from "@expo/vector-icons";
 import Animated, { FadeIn, FadeInDown, useSharedValue, useAnimatedStyle, withSpring } from "react-native-reanimated";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 import { subscribeToMyBills } from "../firebase/billsService";
 import { colors, fonts, radius } from "../theme/colors";
 import EmptyState from "../components/EmptyState";
@@ -11,7 +12,7 @@ import StatusPill from "../components/StatusPill";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
-function BillRow({ item, index }) {
+function BillRow({ item, index, t }) {
   const scale = useSharedValue(1);
   const style = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
   return (
@@ -26,10 +27,10 @@ function BillRow({ item, index }) {
       </View>
       <View style={{ flex: 1 }}>
         <Text style={styles.period}>{item.period}</Text>
-        <Text style={styles.due}>Due {item.dueDate}</Text>
+        <Text style={styles.due}>{t("billing.due").replace("{date}", item.dueDate)}</Text>
       </View>
       <View style={{ alignItems: "flex-end", gap: 6 }}>
-        <Text style={styles.amount}>{Number(item.amountDue).toLocaleString()} RWF</Text>
+        <Text style={styles.amount}>{Number(item.amountDue).toLocaleString()} {t("common.rwf")}</Text>
         <StatusPill status={item.status === "Paid" ? "Resolved" : "Pending"} size="sm" />
       </View>
     </AnimatedPressable>
@@ -38,6 +39,7 @@ function BillRow({ item, index }) {
 
 export default function BillingScreen({ navigation }) {
   const { user } = useAuth();
+  const { t } = useLanguage();
   const [bills, setBills] = useState([]);
 
   useEffect(() => {
@@ -55,8 +57,8 @@ export default function BillingScreen({ navigation }) {
           </TouchableOpacity>
         ) : null}
         <View>
-          <Text style={styles.title}>My bills</Text>
-          <Text style={styles.subtitle}>Payment history & balances</Text>
+          <Text style={styles.title}>{t("billing.title")}</Text>
+          <Text style={styles.subtitle}>{t("billing.subtitle")}</Text>
         </View>
       </Animated.View>
 
@@ -68,11 +70,11 @@ export default function BillingScreen({ navigation }) {
         ListEmptyComponent={
           <EmptyState
             icon="receipt-outline"
-            title="No bills yet"
-            subtitle="Once WASAC issues your first bill, it will appear here with your payment history."
+            title={t("billing.emptyTitle")}
+            subtitle={t("billing.emptySubtitle")}
           />
         }
-        renderItem={({ item, index }) => <BillRow item={item} index={index} />}
+        renderItem={({ item, index }) => <BillRow item={item} index={index} t={t} />}
       />
     </SafeAreaView>
   );

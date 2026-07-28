@@ -3,17 +3,22 @@ import React from "react";
 import { View, Text, StyleSheet, ScrollView, SafeAreaView, Image, TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import Animated, { FadeIn, FadeInDown, FadeInRight } from "react-native-reanimated";
+import { useLanguage } from "../context/LanguageContext";
 import { colors, radius, fonts } from "../theme/colors";
 import { formatDate } from "../utils/formatDate";
 
-const STEPS = [
-  { key: "Pending", icon: "time-outline", label: "Reported" },
-  { key: "In Progress", icon: "construct-outline", label: "In progress" },
-  { key: "Resolved", icon: "checkmark-done-outline", label: "Resolved" },
-];
+function getSteps(t) {
+  return [
+    { key: "Pending", icon: "time-outline", label: t("reportDetail.stepReported") },
+    { key: "In Progress", icon: "construct-outline", label: t("reportDetail.stepInProgress") },
+    { key: "Resolved", icon: "checkmark-done-outline", label: t("reportDetail.stepResolved") },
+  ];
+}
 
 export default function ReportDetailScreen({ route, navigation }) {
   const { report } = route.params;
+  const { t } = useLanguage();
+  const STEPS = getSteps(t);
   const currentStepIndex = STEPS.findIndex((s) => s.key === report.status);
 
   return (
@@ -23,7 +28,7 @@ export default function ReportDetailScreen({ route, navigation }) {
           <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
             <Ionicons name="arrow-back" size={18} color={colors.white} />
           </TouchableOpacity>
-          <Text style={styles.headerTitle}>Report status</Text>
+          <Text style={styles.headerTitle}>{t("reportDetail.headerTitle")}</Text>
         </Animated.View>
 
         <Animated.View entering={FadeInDown.delay(80).duration(400)}>
@@ -40,7 +45,7 @@ export default function ReportDetailScreen({ route, navigation }) {
             <Ionicons name="location-outline" size={13} color={colors.muted} />
             <Text style={styles.location}>{report.location}</Text>
           </View>
-          <Text style={styles.date}>Reported on {formatDate(report.createdAt)}</Text>
+          <Text style={styles.date}>{t("reportDetail.reportedOn").replace("{date}", formatDate(report.createdAt))}</Text>
         </Animated.View>
 
         <View style={styles.timeline}>
@@ -57,7 +62,7 @@ export default function ReportDetailScreen({ route, navigation }) {
                 </View>
                 <View style={{ paddingBottom: 26 }}>
                   <Text style={[styles.stepLabel, isDone && styles.stepLabelActive]}>{step.label}</Text>
-                  {isCurrent && <Text style={styles.stepHint}>This is the current status of your report.</Text>}
+                  {isCurrent && <Text style={styles.stepHint}>{t("reportDetail.currentStepHint")}</Text>}
                 </View>
               </Animated.View>
             );
@@ -66,7 +71,7 @@ export default function ReportDetailScreen({ route, navigation }) {
 
         {report.description ? (
           <Animated.View entering={FadeInDown.delay(650).duration(400)} style={styles.descriptionBox}>
-            <Text style={styles.boxLabel}>Description</Text>
+            <Text style={styles.boxLabel}>{t("reportDetail.description")}</Text>
             <Text style={styles.boxText}>{report.description}</Text>
           </Animated.View>
         ) : null}
@@ -75,7 +80,7 @@ export default function ReportDetailScreen({ route, navigation }) {
           <Animated.View entering={FadeInDown.delay(720).duration(400)} style={styles.noteBox}>
             <View style={styles.noteHeader}>
               <Ionicons name="chatbubble-ellipses-outline" size={15} color={colors.mint} />
-              <Text style={styles.noteLabel}>Update from WASAC</Text>
+              <Text style={styles.noteLabel}>{t("reportDetail.updateFromWasac")}</Text>
             </View>
             <Text style={styles.boxText}>{report.adminNote}</Text>
           </Animated.View>

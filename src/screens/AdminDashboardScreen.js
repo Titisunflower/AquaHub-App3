@@ -61,7 +61,7 @@ export default function AdminDashboardScreen({ navigation }) {
       </ScrollView>
 
       <FlatList
-        contentContainerStyle={{ padding: 20, paddingBottom: 40 }}
+        contentContainerStyle={{ padding: 20, paddingBottom: 130 }}
         data={filtered}
         keyExtractor={(item) => item.id}
         showsVerticalScrollIndicator={false}

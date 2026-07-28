@@ -6,6 +6,7 @@ import Animated, { FadeIn } from "react-native-reanimated";
 import ReportCard from "../components/ReportCard";
 import EmptyState from "../components/EmptyState";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 import { subscribeToMyReports } from "../firebase/reportsService";
 import { colors, fonts } from "../theme/colors";
 import { formatDate } from "../utils/formatDate";
@@ -13,6 +14,7 @@ import { formatDate } from "../utils/formatDate";
 export default function MyReportsScreen({ navigation, route }) {
   const showBack = route?.name === "MyReports";
   const { user } = useAuth();
+  const { t } = useLanguage();
   const [reports, setReports] = useState([]);
 
   useEffect(() => {
@@ -30,8 +32,10 @@ export default function MyReportsScreen({ navigation, route }) {
           </TouchableOpacity>
         ) : null}
         <View>
-          <Text style={styles.title}>My reports</Text>
-          <Text style={styles.subtitle}>{reports.length} report{reports.length === 1 ? "" : "s"} submitted</Text>
+          <Text style={styles.title}>{t("myReports.title")}</Text>
+          <Text style={styles.subtitle}>
+            {reports.length === 1 ? t("myReports.subtitleOne") : t("myReports.subtitleMany").replace("{count}", reports.length)}
+          </Text>
         </View>
       </Animated.View>
 
@@ -43,8 +47,8 @@ export default function MyReportsScreen({ navigation, route }) {
         ListEmptyComponent={
           <EmptyState
             icon="water-outline"
-            title="No reports yet"
-            subtitle="When you report a leak or a damaged pipe, it'll show up here so you can track its progress."
+            title={t("myReports.emptyTitle")}
+            subtitle={t("myReports.emptySubtitle")}
           />
         }
         renderItem={({ item, index }) => (

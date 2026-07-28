@@ -7,7 +7,7 @@ import { Ionicons } from "@expo/vector-icons";
 import Animated, { useSharedValue, useAnimatedStyle, withSpring } from "react-native-reanimated";
 import { colors, radius, shadow } from "../theme/colors";
 
-const ICONS = {
+const DEFAULT_ICONS = {
   Home: "home",
   MyReportsTab: "document-text",
   ReportIssueTab: "add",
@@ -15,9 +15,9 @@ const ICONS = {
   ProfileTab: "person",
 };
 
-const FAB_ROUTE = "ReportIssueTab";
+const DEFAULT_FAB_ROUTE = "ReportIssueTab";
 
-export default function AnimatedTabBar({ state, navigation }) {
+export default function AnimatedTabBar({ state, navigation, icons = DEFAULT_ICONS, fabRoute = DEFAULT_FAB_ROUTE }) {
   const [barWidth, setBarWidth] = useState(0);
   const tabCount = state.routes.length;
   const tabWidth = barWidth / tabCount;
@@ -35,7 +35,7 @@ export default function AnimatedTabBar({ state, navigation }) {
   return (
     <View style={styles.wrapper} pointerEvents="box-none">
       <View style={styles.bar} onLayout={(e) => setBarWidth(e.nativeEvent.layout.width)}>
-        {barWidth > 0 && focusedRoute !== FAB_ROUTE && (
+        {barWidth > 0 && focusedRoute !== fabRoute && (
           <Animated.View style={[styles.indicatorWrap, { width: tabWidth }, indicatorStyle]}>
             <View style={styles.indicatorPill} />
           </Animated.View>
@@ -43,8 +43,8 @@ export default function AnimatedTabBar({ state, navigation }) {
 
         {state.routes.map((route, index) => {
           const isFocused = state.index === index;
-          const iconName = ICONS[route.name] || "ellipse";
-          const isFab = route.name === FAB_ROUTE;
+          const iconName = icons[route.name] || "ellipse";
+          const isFab = route.name === fabRoute;
 
           function onPress() {
             const event = navigation.emit({ type: "tabPress", target: route.key, canPreventDefault: true });

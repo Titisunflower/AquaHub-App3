@@ -11,6 +11,7 @@ import {
   Manrope_800ExtraBold,
 } from "@expo-google-fonts/manrope";
 import { AuthProvider } from "./src/context/AuthContext";
+import { LanguageProvider } from "./src/context/LanguageContext";
 import AppNavigator from "./src/navigation/AppNavigator";
 import { colors } from "./src/theme/colors";
 
@@ -33,8 +34,10 @@ export default function App() {
 
   return (
     <AuthProvider>
-      <StatusBar style="light" />
-      <AppNavigator />
+      <LanguageProvider>
+        <StatusBar style="light" />
+        <AppNavigator />
+      </LanguageProvider>
     </AuthProvider>
   );
 }

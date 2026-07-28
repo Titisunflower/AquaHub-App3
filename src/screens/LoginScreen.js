@@ -6,24 +6,26 @@ import InputField from "../components/InputField";
 import Button from "../components/Button";
 import AuthShell from "../components/AuthShell";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 import { colors, fonts } from "../theme/colors";
 
 export default function LoginScreen({ navigation }) {
   const { logIn } = useAuth();
+  const { t } = useLanguage();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
   async function handleLogin() {
     if (!email || !password) {
-      Alert.alert("Missing information", "Please enter your email and password.");
+      Alert.alert(t("login.missingInfoTitle"), t("login.missingInfoMessage"));
       return;
     }
     setLoading(true);
     try {
       await logIn({ email: email.trim(), password });
     } catch (error) {
-      Alert.alert("Could not log in", friendlyAuthError(error));
+      Alert.alert(t("login.errorTitle"), friendlyAuthError(error, t));
     } finally {
       setLoading(false);
     }
@@ -31,42 +33,42 @@ export default function LoginScreen({ navigation }) {
 
   return (
     <AuthShell
-      eyebrow="Hello,"
-      title="Welcome back!"
-      subtitle="Please fill in the form to sign in and continue."
+      eyebrow={t("login.eyebrow")}
+      title={t("login.title")}
+      subtitle={t("login.subtitle")}
       onBack={() => navigation.goBack()}
       onLogoPress={() => navigation.navigate("Welcome")}
     >
       <InputField
-        label="Email"
-        placeholder="you@example.com"
+        label={t("login.emailLabel")}
+        placeholder={t("login.emailPlaceholder")}
         autoCapitalize="none"
         keyboardType="email-address"
         value={email}
         onChangeText={setEmail}
       />
       <InputField
-        label="Password"
-        placeholder="Your password"
+        label={t("login.passwordLabel")}
+        placeholder={t("login.passwordPlaceholder")}
         secureTextEntry
         value={password}
         onChangeText={setPassword}
       />
 
-      <Button title="Login" onPress={handleLogin} loading={loading} style={{ marginTop: 12 }} />
+      <Button title={t("login.button")} onPress={handleLogin} loading={loading} style={{ marginTop: 12 }} />
 
       <Animated.View entering={FadeInDown.delay(280).duration(400)}>
         <Text
           style={{ textAlign: "center", marginTop: 22, color: colors.mint, fontFamily: fonts.bold, fontSize: 13.5 }}
           onPress={() => navigation.navigate("ForgotPassword")}
         >
-          Forgot password?
+          {t("login.forgotPassword")}
         </Text>
 
         <Text style={{ textAlign: "center", marginTop: 26, color: colors.muted, fontFamily: fonts.medium }}>
-          Don't have an account?{" "}
+          {t("login.noAccount")}{" "}
           <Text style={{ color: colors.mint, fontFamily: fonts.extrabold }} onPress={() => navigation.navigate("SignUp")}>
-            Setup your account.
+            {t("login.setupAccount")}
           </Text>
         </Text>
       </Animated.View>
@@ -74,12 +76,12 @@ export default function LoginScreen({ navigation }) {
   );
 }
 
-function friendlyAuthError(error) {
+function friendlyAuthError(error, t) {
   const code = error?.code || "";
   if (code.includes("user-not-found") || code.includes("wrong-password") || code.includes("invalid-credential")) {
-    return "Email or password is incorrect.";
+    return t("login.errorWrongCredentials");
   }
-  if (code.includes("invalid-email")) return "Please enter a valid email address.";
-  if (code.includes("network-request-failed")) return "Check your internet connection and try again.";
-  return "Something went wrong. Please try again.";
+  if (code.includes("invalid-email")) return t("login.errorInvalidEmail");
+  if (code.includes("network-request-failed")) return t("login.errorNetwork");
+  return t("login.errorGeneric");
 }

@@ -1,5 +1,5 @@
 // src/firebase/billsService.js
-import { collection, query, where, onSnapshot } from "firebase/firestore";
+import { collection, query, where, onSnapshot, addDoc, serverTimestamp } from "firebase/firestore";
 import { db } from "./config";
 import { sortByCreatedAtDesc } from "../utils/sortByCreatedAt";
 
@@ -11,5 +11,19 @@ export function subscribeToMyBills(userId, callback) {
   return onSnapshot(q, (snapshot) => {
     const bills = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
     callback(sortByCreatedAtDesc(bills));
+  });
+}
+
+// Admin: issue a new bill for a customer. Shows up instantly on their
+// Billing screen via the subscription above.
+export async function createBill({ userId, period, amountDue, dueDate }) {
+  return addDoc(collection(db, "bills"), {
+    userId,
+    period,
+    amountDue,
+    amountPaid: 0,
+    status: "Unpaid",
+    dueDate,
+    createdAt: serverTimestamp(),
   });
 }

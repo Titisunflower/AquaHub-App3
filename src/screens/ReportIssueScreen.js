@@ -8,13 +8,16 @@ import InputField from "../components/InputField";
 import Button from "../components/Button";
 import SuccessOverlay from "../components/SuccessOverlay";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 import { createReport } from "../firebase/reportsService";
 import { uploadReportPhoto } from "../services/cloudinaryService";
+import { isReportFormValid } from "../utils/validateReportForm";
 import { colors, radius, fonts } from "../theme/colors";
 
 export default function ReportIssueScreen({ navigation, route }) {
   const showBack = route?.name === "ReportIssue";
   const { user } = useAuth();
+  const { t } = useLanguage();
   const [title, setTitle] = useState("");
   const [location, setLocation] = useState("");
   const [description, setDescription] = useState("");
@@ -25,7 +28,7 @@ export default function ReportIssueScreen({ navigation, route }) {
   async function pickFromGallery() {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
-      Alert.alert("Permission needed", "AquaHub needs access to your photos to attach evidence.");
+      Alert.alert(t("reportIssue.permissionNeededTitle"), t("reportIssue.permissionPhotos"));
       return;
     }
     const result = await ImagePicker.launchImageLibraryAsync({ quality: 0.6, allowsEditing: true });
@@ -35,7 +38,7 @@ export default function ReportIssueScreen({ navigation, route }) {
   async function takePhoto() {
     const permission = await ImagePicker.requestCameraPermissionsAsync();
     if (!permission.granted) {
-      Alert.alert("Permission needed", "AquaHub needs access to your camera to take a photo.");
+      Alert.alert(t("reportIssue.permissionNeededTitle"), t("reportIssue.permissionCamera"));
       return;
     }
     const result = await ImagePicker.launchCameraAsync({ quality: 0.6, allowsEditing: true });
@@ -43,8 +46,8 @@ export default function ReportIssueScreen({ navigation, route }) {
   }
 
   async function handleSubmit() {
-    if (!title || !location) {
-      Alert.alert("Missing information", "Please give the issue a short title and a location.");
+    if (!isReportFormValid({ title, location })) {
+      Alert.alert(t("reportIssue.missingInfoTitle"), t("reportIssue.missingInfoMessage"));
       return;
     }
     setSubmitting(true);
@@ -60,7 +63,7 @@ export default function ReportIssueScreen({ navigation, route }) {
       setPhotoUri(null);
       setShowSuccess(true);
     } catch (error) {
-      Alert.alert("Could not submit report", error.message || "Please try again.");
+      Alert.alert(t("reportIssue.errorTitle"), error.message || t("signup.errorGeneric"));
     } finally {
       setSubmitting(false);
     }
@@ -76,17 +79,17 @@ export default function ReportIssueScreen({ navigation, route }) {
             </TouchableOpacity>
           ) : null}
           <View>
-            <Text style={styles.title}>Report an issue</Text>
-            <Text style={styles.subtitle}>Tell WASAC what's wrong, where, and show a photo.</Text>
+            <Text style={styles.title}>{t("reportIssue.title")}</Text>
+            <Text style={styles.subtitle}>{t("reportIssue.subtitle")}</Text>
           </View>
         </Animated.View>
 
         <Animated.View entering={FadeInDown.delay(100).duration(400)}>
-          <InputField label="What's the issue?" placeholder="e.g. Burst pipe on the main road" value={title} onChangeText={setTitle} />
-          <InputField label="Location" placeholder="e.g. KG 11 Ave, near Kicukiro market" value={location} onChangeText={setLocation} />
+          <InputField label={t("reportIssue.whatLabel")} placeholder={t("reportIssue.whatPlaceholder")} value={title} onChangeText={setTitle} />
+          <InputField label={t("reportIssue.locationLabel")} placeholder={t("reportIssue.locationPlaceholder")} value={location} onChangeText={setLocation} />
           <InputField
-            label="Description (optional)"
-            placeholder="Add any extra details that could help WASAC respond faster"
+            label={t("reportIssue.descriptionLabel")}
+            placeholder={t("reportIssue.descriptionPlaceholder")}
             value={description}
             onChangeText={setDescription}
             multiline
@@ -94,7 +97,7 @@ export default function ReportIssueScreen({ navigation, route }) {
             style={{ marginBottom: 8 }}
           />
 
-          <Text style={styles.photoLabel}>Photo evidence (optional)</Text>
+          <Text style={styles.photoLabel}>{t("reportIssue.photoLabel")}</Text>
           {photoUri ? (
             <Animated.View entering={FadeIn.duration(300)} style={styles.photoPreviewWrap}>
               <Image source={{ uri: photoUri }} style={styles.photoPreview} />
@@ -108,26 +111,26 @@ export default function ReportIssueScreen({ navigation, route }) {
                 <View style={styles.photoIconWrap}>
                   <Ionicons name="camera-outline" size={20} color={colors.mint} />
                 </View>
-                <Text style={styles.photoButtonText}>Take photo</Text>
+                <Text style={styles.photoButtonText}>{t("reportIssue.takePhoto")}</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.photoButton} onPress={pickFromGallery} activeOpacity={0.75}>
                 <View style={styles.photoIconWrap}>
                   <Ionicons name="images-outline" size={20} color={colors.blue} />
                 </View>
-                <Text style={styles.photoButtonText}>Choose photo</Text>
+                <Text style={styles.photoButtonText}>{t("reportIssue.choosePhoto")}</Text>
               </TouchableOpacity>
             </View>
           )}
 
-          <Button title="Submit report" variant="mint" onPress={handleSubmit} loading={submitting} style={{ marginTop: 28 }} />
+          <Button title={t("reportIssue.submit")} variant="mint" onPress={handleSubmit} loading={submitting} style={{ marginTop: 28 }} />
         </Animated.View>
       </ScrollView>
 
       <SuccessOverlay
         visible={showSuccess}
-        title="Report submitted!"
-        message="WASAC has been notified. Track progress anytime under My Reports."
-        buttonLabel="View my reports"
+        title={t("reportIssue.successTitle")}
+        message={t("reportIssue.successMessage")}
+        buttonLabel={t("reportIssue.successButton")}
         onDone={() => {
           setShowSuccess(false);
           navigation.navigate("MyReports");

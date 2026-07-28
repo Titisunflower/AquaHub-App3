@@ -4,6 +4,7 @@ import { View, Text, StyleSheet, FlatList, SafeAreaView } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 import { subscribeToMyReports } from "../firebase/reportsService";
 import { colors, fonts, radius } from "../theme/colors";
 import { formatDate } from "../utils/formatDate";
@@ -13,6 +14,7 @@ import EmptyState from "../components/EmptyState";
 // "In Progress" or "Resolved" generates a notification-style entry here.
 export default function NotificationsScreen() {
   const { user } = useAuth();
+  const { t } = useLanguage();
   const [items, setItems] = useState([]);
 
   useEffect(() => {
@@ -24,8 +26,8 @@ export default function NotificationsScreen() {
           id: r.id,
           title:
             r.status === "Resolved"
-              ? `Your report "${r.title}" was resolved`
-              : `WASAC is working on "${r.title}"`,
+              ? t("notifications.resolved").replace("{title}", r.title)
+              : t("notifications.inProgress").replace("{title}", r.title),
           time: formatDate(r.updatedAt || r.createdAt),
           icon: r.status === "Resolved" ? "checkmark-circle" : "construct-outline",
           color: r.status === "Resolved" ? colors.statusResolved : colors.statusInProgress,
@@ -33,13 +35,13 @@ export default function NotificationsScreen() {
       setItems(notifications);
     });
     return unsub;
-  }, [user]);
+  }, [user, t]);
 
   return (
     <SafeAreaView style={styles.container}>
       <Animated.View entering={FadeIn.duration(400)} style={styles.headerRow}>
-        <Text style={styles.title}>Notifications</Text>
-        <Text style={styles.subtitle}>Updates on your reports appear here</Text>
+        <Text style={styles.title}>{t("notifications.title")}</Text>
+        <Text style={styles.subtitle}>{t("notifications.subtitle")}</Text>
       </Animated.View>
 
       <FlatList
@@ -50,8 +52,8 @@ export default function NotificationsScreen() {
         ListEmptyComponent={
           <EmptyState
             icon="notifications-outline"
-            title="You're all caught up"
-            subtitle="We'll notify you here whenever WASAC updates one of your reports."
+            title={t("notifications.emptyTitle")}
+            subtitle={t("notifications.emptySubtitle")}
           />
         }
         renderItem={({ item, index }) => (

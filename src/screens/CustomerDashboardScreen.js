@@ -5,12 +5,14 @@ import { Ionicons } from "@expo/vector-icons";
 import Animated, { FadeIn, FadeInDown, FadeInUp } from "react-native-reanimated";
 import StatusPill from "../components/StatusPill";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 import { subscribeToMyReports } from "../firebase/reportsService";
 import { subscribeToMyBills } from "../firebase/billsService";
 import { colors, radius, fonts } from "../theme/colors";
 
 export default function CustomerDashboardScreen({ navigation }) {
   const { user, profile } = useAuth();
+  const { t } = useLanguage();
   const [reports, setReports] = useState([]);
   const [latestBill, setLatestBill] = useState(null);
 
@@ -31,8 +33,8 @@ export default function CustomerDashboardScreen({ navigation }) {
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         <Animated.View entering={FadeIn.duration(400)} style={styles.headerRow}>
           <View style={{ flex: 1 }}>
-            <Text style={styles.greeting}>Hi, {profile?.fullName?.split(" ")[0] || "there"} 👋</Text>
-            <Text style={styles.subGreeting}>Your water services, a tap away.</Text>
+            <Text style={styles.greeting}>{t("dashboard.greeting").replace("{name}", profile?.fullName?.split(" ")[0] || "there")} 👋</Text>
+            <Text style={styles.subGreeting}>{t("dashboard.subGreeting")}</Text>
           </View>
           <TouchableOpacity style={styles.avatarBubble} onPress={() => navigation.navigate("Profile")}>
             <Text style={styles.avatarText}>{(profile?.fullName || "U").charAt(0).toUpperCase()}</Text>
@@ -44,34 +46,34 @@ export default function CustomerDashboardScreen({ navigation }) {
             <Ionicons name="water" size={22} color={colors.mint} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={styles.billLabel}>Current balance</Text>
+            <Text style={styles.billLabel}>{t("dashboard.currentBalance")}</Text>
             <Text style={styles.billAmount}>
-              {latestBill ? `${(latestBill.amountDue - (latestBill.amountPaid || 0)).toLocaleString()} RWF` : "No bill yet"}
+              {latestBill ? `${(latestBill.amountDue - (latestBill.amountPaid || 0)).toLocaleString()} ${t("common.rwf")}` : t("dashboard.noBillYet")}
             </Text>
             {latestBill && <Text style={styles.billPeriod}>{latestBill.period} · {latestBill.status}</Text>}
           </View>
           <TouchableOpacity style={styles.billButton} onPress={() => navigation.navigate("Billing")}>
-            <Text style={styles.billButtonText}>View</Text>
+            <Text style={styles.billButtonText}>{t("dashboard.view")}</Text>
           </TouchableOpacity>
         </Animated.View>
 
         <View style={styles.actionsGrid}>
-          <QuickAction delay={180} icon="water-outline" label="Report issue" tint={colors.mint} onPress={() => navigation.navigate("ReportIssue")} />
-          <QuickAction delay={240} icon="list-outline" label="My reports" tint={colors.blue} badge={pendingCount > 0 ? pendingCount : null} onPress={() => navigation.navigate("MyReports")} />
-          <QuickAction delay={300} icon="receipt-outline" label="My bills" tint={colors.mint} onPress={() => navigation.navigate("Billing")} />
-          <QuickAction delay={360} icon="person-outline" label="Profile" tint={colors.blue} onPress={() => navigation.navigate("Profile")} />
+          <QuickAction delay={180} icon="water-outline" label={t("dashboard.reportIssue")} tint={colors.mint} onPress={() => navigation.navigate("ReportIssue")} />
+          <QuickAction delay={240} icon="list-outline" label={t("dashboard.myReports")} tint={colors.blue} badge={pendingCount > 0 ? pendingCount : null} onPress={() => navigation.navigate("MyReports")} />
+          <QuickAction delay={300} icon="receipt-outline" label={t("dashboard.myBills")} tint={colors.mint} onPress={() => navigation.navigate("Billing")} />
+          <QuickAction delay={360} icon="person-outline" label={t("dashboard.profile")} tint={colors.blue} onPress={() => navigation.navigate("Profile")} />
         </View>
 
         <Animated.View entering={FadeInUp.delay(420).duration(450)} style={styles.sectionCard}>
           <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Recent reports</Text>
+            <Text style={styles.sectionTitle}>{t("dashboard.recentReports")}</Text>
             <TouchableOpacity onPress={() => navigation.navigate("MyReports")}>
-              <Text style={styles.linkText}>See all</Text>
+              <Text style={styles.linkText}>{t("dashboard.seeAll")}</Text>
             </TouchableOpacity>
           </View>
 
           {reports.length === 0 ? (
-            <Text style={styles.emptyText}>You haven't reported any issues yet.</Text>
+            <Text style={styles.emptyText}>{t("dashboard.noReportsYet")}</Text>
           ) : (
             reports.slice(0, 3).map((report, i) => (
               <Animated.View key={report.id} entering={FadeInUp.delay(460 + i * 70).duration(400)}>

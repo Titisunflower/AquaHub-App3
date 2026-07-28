@@ -27,6 +27,17 @@ import ProfileScreen from "../screens/ProfileScreen";
 
 import AdminDashboardScreen from "../screens/AdminDashboardScreen";
 import AdminReportDetailScreen from "../screens/AdminReportDetailScreen";
+import AdminReportsScreen from "../screens/AdminReportsScreen";
+import AdminSettingsScreen from "../screens/AdminSettingsScreen";
+import AdminCustomersScreen from "../screens/AdminCustomersScreen";
+import AdminCreateBillScreen from "../screens/AdminCreateBillScreen";
+
+const ADMIN_ICONS = {
+  AdminDashboardTab: "grid",
+  AdminCustomersTab: "people",
+  AdminReportsTab: "bar-chart",
+  AdminSettingsTab: "settings",
+};
 
 const AuthStack = createNativeStackNavigator();
 const RootStack = createNativeStackNavigator();
@@ -82,12 +93,28 @@ function CustomerNavigator() {
   );
 }
 
-// ---------- Admin stack ----------
+// ---------- Admin bottom tabs ----------
+function AdminTabs() {
+  return (
+    <Tab.Navigator
+      screenOptions={{ headerShown: false }}
+      tabBar={(props) => <AnimatedTabBar {...props} icons={ADMIN_ICONS} fabRoute={null} />}
+    >
+      <Tab.Screen name="AdminDashboardTab" component={AdminDashboardScreen} />
+      <Tab.Screen name="AdminCustomersTab" component={AdminCustomersScreen} />
+      <Tab.Screen name="AdminReportsTab" component={AdminReportsScreen} />
+      <Tab.Screen name="AdminSettingsTab" component={AdminSettingsScreen} />
+    </Tab.Navigator>
+  );
+}
+
+// ---------- Admin stack: tabs + report detail / create-bill pushed on top ----------
 function AdminNavigator() {
   return (
     <RootStack.Navigator screenOptions={screenOptions}>
-      <RootStack.Screen name="AdminDashboard" component={AdminDashboardScreen} />
+      <RootStack.Screen name="AdminTabs" component={AdminTabs} />
       <RootStack.Screen name="AdminReportDetail" component={AdminReportDetailScreen} />
+      <RootStack.Screen name="AdminCreateBill" component={AdminCreateBillScreen} />
     </RootStack.Navigator>
   );
 }
