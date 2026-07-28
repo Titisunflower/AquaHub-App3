@@ -1,0 +1,158 @@
+<svg width="1200" height="620" viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <clipPath id="screen1"><rect x="46" y="46" width="248" height="528" rx="22"/></clipPath>
+    <clipPath id="screen2"><rect x="336" y="46" width="248" height="528" rx="22"/></clipPath>
+    <clipPath id="screen3"><rect x="626" y="46" width="248" height="528" rx="22"/></clipPath>
+    <clipPath id="screen4"><rect x="916" y="46" width="248" height="528" rx="22"/></clipPath>
+  </defs>
+
+  <rect width="1200" height="620" fill="#050e1c"/>
+
+  <!-- ===== Phone 1: Welcome ===== -->
+  <rect x="40" y="40" width="260" height="540" rx="28" fill="#0D2B4C" stroke="#123A63" stroke-width="2"/>
+  <g clip-path="url(#screen1)">
+    <rect x="46" y="46" width="248" height="528" fill="#07203C"/>
+    <rect x="66" y="70" width="34" height="34" rx="10" fill="#0D2B4C" stroke="#123A63"/>
+    <path d="M83 80 C 90 90, 94 96, 94 102 C 94 109, 89 114, 83 114 C 77 114, 72 109, 72 102 C 72 96, 76 90, 83 80 Z" fill="none" stroke="#00DBA6" stroke-width="2.5"/>
+    <circle cx="258" cy="82" r="7" fill="#0152A8"/>
+    <circle cx="272" cy="90" r="3.5" fill="#00DBA6"/>
+    <text x="66" y="142" font-size="11" font-weight="700" fill="#00DBA6" letter-spacing="1.5">AQUAHUB</text>
+    <text x="66" y="170" font-size="20" font-weight="800" fill="#FFFFFF">Water services</text>
+    <text x="66" y="194" font-size="20" font-weight="800" fill="#FFFFFF">made simple</text>
+    <text x="66" y="220" font-size="10.5" fill="#7D91A9">Report leaks, track repairs,</text>
+    <text x="66" y="234" font-size="10.5" fill="#7D91A9">and pay bills in one app.</text>
+    <circle cx="170" cy="310" r="54" fill="#0D2B4C" stroke="#123A63" stroke-width="1.5"/>
+    <path d="M170 280 C 186 300, 194 313, 194 324 C 194 340, 183 351, 170 351 C 157 351, 146 340, 146 324 C 146 313, 154 300, 170 280 Z" fill="none" stroke="#00DBA6" stroke-width="3"/>
+    <g font-size="9" font-weight="700" fill="#FFFFFF">
+      <rect x="66" y="392" width="58" height="46" rx="12" fill="#0D2B4C" stroke="#123A63"/>
+      <text x="95" y="420" text-anchor="middle">Report</text>
+      <rect x="132" y="392" width="58" height="46" rx="12" fill="#0D2B4C" stroke="#123A63"/>
+      <text x="161" y="420" text-anchor="middle">Track</text>
+      <rect x="198" y="392" width="58" height="46" rx="12" fill="#0D2B4C" stroke="#123A63"/>
+      <text x="227" y="415" text-anchor="middle">Pay</text>
+      <text x="227" y="426" text-anchor="middle">bills</text>
+    </g>
+    <rect x="66" y="460" width="212" height="40" rx="20" fill="#00DBA6"/>
+    <text x="172" y="485" text-anchor="middle" font-size="12" font-weight="800" fill="#07203C">Create account</text>
+    <rect x="66" y="510" width="212" height="40" rx="20" fill="none" stroke="#123A63" stroke-width="1.5"/>
+    <text x="172" y="535" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">Sign in</text>
+  </g>
+  <text x="170" y="608" text-anchor="middle" font-size="13" font-weight="700" fill="#7D91A9">Welcome</text>
+
+  <!-- ===== Phone 2: Customer Dashboard ===== -->
+  <rect x="330" y="40" width="260" height="540" rx="28" fill="#0D2B4C" stroke="#123A63" stroke-width="2"/>
+  <g clip-path="url(#screen2)">
+    <rect x="336" y="46" width="248" height="528" fill="#07203C"/>
+    <text x="360" y="86" font-size="16" font-weight="800" fill="#FFFFFF">Hi, Jean 👋</text>
+    <text x="360" y="103" font-size="9.5" fill="#7D91A9">Your water services, a tap away.</text>
+    <circle cx="548" cy="82" r="16" fill="#123A63" stroke="#123A63"/>
+    <text x="548" y="87" text-anchor="middle" font-size="11" font-weight="800" fill="#00DBA6">J</text>
+
+    <rect x="360" y="122" width="200" height="64" rx="16" fill="#0D2B4C" stroke="#123A63"/>
+    <circle cx="388" cy="154" r="15" fill="#123A63"/>
+    <path d="M388 145 C 393 151, 396 155, 396 159 C 396 163, 393 166, 388 166 C 383 166, 380 163, 380 159 C 380 155, 383 151, 388 145 Z" fill="none" stroke="#00DBA6" stroke-width="1.8"/>
+    <text x="412" y="148" font-size="8.5" fill="#7D91A9">Current balance</text>
+    <text x="412" y="165" font-size="14" font-weight="800" fill="#FFFFFF">12,500 RWF</text>
+    <rect x="500" y="140" width="44" height="26" rx="13" fill="#00DBA6"/>
+    <text x="522" y="157" text-anchor="middle" font-size="8.5" font-weight="800" fill="#07203C">View</text>
+
+    <g font-size="9.5" font-weight="700" fill="#FFFFFF">
+      <rect x="360" y="200" width="95" height="66" rx="14" fill="#0D2B4C" stroke="#123A63"/>
+      <circle cx="407" cy="222" r="13" fill="#123A63"/>
+      <text x="407" y="252" text-anchor="middle">Report issue</text>
+      <rect x="465" y="200" width="95" height="66" rx="14" fill="#0D2B4C" stroke="#123A63"/>
+      <circle cx="512" cy="222" r="13" fill="#123A63"/>
+      <text x="512" y="252" text-anchor="middle">My reports</text>
+      <rect x="360" y="276" width="95" height="66" rx="14" fill="#0D2B4C" stroke="#123A63"/>
+      <circle cx="407" cy="298" r="13" fill="#123A63"/>
+      <text x="407" y="328" text-anchor="middle">My bills</text>
+      <rect x="465" y="276" width="95" height="66" rx="14" fill="#0D2B4C" stroke="#123A63"/>
+      <circle cx="512" cy="298" r="13" fill="#123A63"/>
+      <text x="512" y="328" text-anchor="middle">Profile</text>
+    </g>
+
+    <rect x="360" y="360" width="200" height="120" rx="16" fill="#0D2B4C" stroke="#123A63"/>
+    <text x="378" y="384" font-size="11" font-weight="800" fill="#FFFFFF">Recent reports</text>
+    <text x="542" y="384" font-size="8.5" font-weight="700" fill="#00DBA6" text-anchor="end">See all</text>
+    <rect x="378" y="398" width="164" height="38" rx="10" fill="#123A63"/>
+    <text x="390" y="414" font-size="8.5" font-weight="700" fill="#FFFFFF">Burst pipe, KG 11 Ave</text>
+    <rect x="390" y="420" width="46" height="12" rx="6" fill="#00DBA61A"/>
+    <circle cx="397" cy="426" r="2.5" fill="#00DBA6"/>
+    <text x="404" y="429" font-size="7" font-weight="700" fill="#00DBA6">Resolved</text>
+  </g>
+  <text x="460" y="608" text-anchor="middle" font-size="13" font-weight="700" fill="#7D91A9">Customer Dashboard</text>
+
+  <!-- ===== Phone 3: Report an issue ===== -->
+  <rect x="620" y="40" width="260" height="540" rx="28" fill="#0D2B4C" stroke="#123A63" stroke-width="2"/>
+  <g clip-path="url(#screen3)">
+    <rect x="626" y="46" width="248" height="528" fill="#07203C"/>
+    <circle cx="662" cy="82" r="18" fill="#123A63"/>
+    <text x="662" y="87" text-anchor="middle" font-size="12" fill="#FFFFFF">&#8592;</text>
+    <text x="694" y="80" font-size="15" font-weight="800" fill="#FFFFFF">Report an issue</text>
+    <text x="694" y="95" font-size="8.5" fill="#7D91A9">Tell WASAC what's wrong.</text>
+
+    <text x="650" y="140" font-size="9.5" font-weight="700" fill="#00DBA6">What's the issue?</text>
+    <text x="650" y="160" font-size="9.5" fill="#5C7089">Burst pipe on the main road</text>
+    <line x1="650" y1="170" x2="850" y2="170" stroke="#123A63" stroke-width="1.5"/>
+
+    <text x="650" y="200" font-size="9.5" font-weight="700" fill="#00DBA6">Location</text>
+    <text x="650" y="220" font-size="9.5" fill="#5C7089">KG 11 Ave, near Kicukiro</text>
+    <line x1="650" y1="230" x2="850" y2="230" stroke="#123A63" stroke-width="1.5"/>
+
+    <text x="650" y="260" font-size="9.5" font-weight="700" fill="#00DBA6">Photo evidence</text>
+    <rect x="650" y="272" width="92" height="70" rx="14" fill="#0D2B4C" stroke="#123A63"/>
+    <circle cx="696" cy="298" r="13" fill="#123A63"/>
+    <text x="696" y="332" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">Take photo</text>
+    <rect x="758" y="272" width="92" height="70" rx="14" fill="#0D2B4C" stroke="#123A63"/>
+    <circle cx="804" cy="298" r="13" fill="#0152A8"/>
+    <text x="804" y="332" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">Choose photo</text>
+
+    <rect x="650" y="480" width="200" height="40" rx="20" fill="#00DBA6"/>
+    <text x="750" y="505" text-anchor="middle" font-size="12" font-weight="800" fill="#07203C">Submit report</text>
+  </g>
+  <text x="750" y="608" text-anchor="middle" font-size="13" font-weight="700" fill="#7D91A9">Report an Issue</text>
+
+  <!-- ===== Phone 4: Admin ===== -->
+  <rect x="910" y="40" width="260" height="540" rx="28" fill="#0D2B4C" stroke="#123A63" stroke-width="2"/>
+  <g clip-path="url(#screen4)">
+    <rect x="916" y="46" width="248" height="528" fill="#07203C"/>
+    <text x="940" y="82" font-size="15" font-weight="800" fill="#FFFFFF">WASAC Admin</text>
+    <text x="940" y="98" font-size="8.5" fill="#7D91A9">Reports overview</text>
+
+    <g font-size="8" font-weight="700">
+      <rect x="940" y="116" width="60" height="56" rx="12" fill="#0D2B4C" stroke="#123A63"/>
+      <text x="970" y="140" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">128</text>
+      <text x="970" y="158" text-anchor="middle" fill="#7D91A9">Total</text>
+
+      <rect x="1008" y="116" width="60" height="56" rx="12" fill="#0D2B4C" stroke="#123A63"/>
+      <text x="1038" y="140" text-anchor="middle" font-size="15" font-weight="800" fill="#00DBA6">86%</text>
+      <text x="1038" y="158" text-anchor="middle" fill="#7D91A9">Resolved</text>
+
+      <rect x="1076" y="116" width="60" height="56" rx="12" fill="#0D2B4C" stroke="#123A63"/>
+      <text x="1106" y="140" text-anchor="middle" font-size="15" font-weight="800" fill="#3D8BFF">14</text>
+      <text x="1106" y="158" text-anchor="middle" fill="#7D91A9">New</text>
+    </g>
+
+    <rect x="940" y="192" width="196" height="120" rx="16" fill="#0D2B4C" stroke="#123A63"/>
+    <text x="956" y="214" font-size="10" font-weight="800" fill="#FFFFFF">Status breakdown</text>
+    <text x="956" y="234" font-size="7.5" fill="#7D91A9">Resolved</text>
+    <rect x="956" y="240" width="164" height="8" rx="4" fill="#123A63"/>
+    <rect x="956" y="240" width="140" height="8" rx="4" fill="#00DBA6"/>
+    <text x="956" y="260" font-size="7.5" fill="#7D91A9">In progress</text>
+    <rect x="956" y="266" width="164" height="8" rx="4" fill="#123A63"/>
+    <rect x="956" y="266" width="70" height="8" rx="4" fill="#3D8BFF"/>
+    <text x="956" y="286" font-size="7.5" fill="#7D91A9">Pending</text>
+    <rect x="956" y="292" width="164" height="8" rx="4" fill="#123A63"/>
+    <rect x="956" y="292" width="34" height="8" rx="4" fill="#7D91A9"/>
+
+    <rect x="940" y="326" width="196" height="150" rx="16" fill="#0D2B4C" stroke="#123A63"/>
+    <text x="956" y="348" font-size="10" font-weight="800" fill="#FFFFFF">Recent activity</text>
+    <rect x="956" y="360" width="164" height="34" rx="9" fill="#123A63"/>
+    <text x="966" y="380" font-size="8" font-weight="700" fill="#FFFFFF">Low pressure &#8212; Nyarugenge</text>
+    <rect x="956" y="400" width="164" height="34" rx="9" fill="#123A63"/>
+    <text x="966" y="420" font-size="8" font-weight="700" fill="#FFFFFF">Pipe burst &#8212; Kicukiro</text>
+    <rect x="956" y="440" width="164" height="34" rx="9" fill="#123A63"/>
+    <text x="966" y="460" font-size="8" font-weight="700" fill="#FFFFFF">No supply &#8212; Gasabo</text>
+  </g>
+  <text x="1040" y="608" text-anchor="middle" font-size="13" font-weight="700" fill="#7D91A9">Admin Dashboard</text>
+</svg>

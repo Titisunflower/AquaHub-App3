@@ -1,0 +1,20 @@
+<svg width="1200" height="260" viewBox="0 0 1200 260" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="260" fill="#07203C"/>
+
+  <!-- brand dots accent, top right -->
+  <circle cx="1120" cy="50" r="22" fill="#0152A8"/>
+  <circle cx="1155" cy="70" r="9" fill="#00DBA6"/>
+
+  <!-- subtle corner accent, bottom left -->
+  <circle cx="50" cy="230" r="30" fill="none" stroke="#123A63" stroke-width="2"/>
+
+  <!-- logo mark: water drop in rounded square -->
+  <rect x="90" y="80" width="100" height="100" rx="26" fill="#0D2B4C" stroke="#123A63" stroke-width="1.5"/>
+  <path d="M140 105 C 158 128, 168 143, 168 156 C 168 174, 155 187, 140 187 C 125 187, 112 174, 112 156 C 112 143, 122 128, 140 105 Z"
+        fill="none" stroke="#00DBA6" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- wordmark -->
+  <text x="225" y="140" font-family="Helvetica, Arial, sans-serif" font-size="58" font-weight="800" fill="#FFFFFF">Aqua<tspan fill="#00DBA6">Hub</tspan></text>
+  <text x="228" y="178" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#7D91A9">Water services, made simple.</text>
+  <text x="228" y="205" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#5C7089">React Native (Expo) &#183; Firebase &#183; Cloudinary</text>
+</svg>
