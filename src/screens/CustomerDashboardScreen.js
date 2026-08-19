@@ -8,6 +8,8 @@ import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
 import { subscribeToMyReports } from "../firebase/reportsService";
 import { subscribeToMyBills } from "../firebase/billsService";
+import { savePushToken } from "../firebase/usersService";
+import { registerForPushNotificationsAsync } from "../services/pushNotifications";
 import { colors, radius, fonts } from "../theme/colors";
 
 export default function CustomerDashboardScreen({ navigation }) {
@@ -24,6 +26,13 @@ export default function CustomerDashboardScreen({ navigation }) {
       unsubReports();
       unsubBills();
     };
+  }, [user]);
+
+  useEffect(() => {
+    if (!user) return;
+    registerForPushNotificationsAsync()
+      .then((token) => token && savePushToken(user.uid, token))
+      .catch(() => {});
   }, [user]);
 
   const pendingCount = reports.filter((report) => report.status !== "Resolved").length;

@@ -33,6 +33,12 @@
           "photosPermission": "AquaHub needs access to your photos so you can attach evidence to a water issue report.",
           "cameraPermission": "AquaHub needs access to your camera so you can take a photo of a water issue to report."
         }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "AquaHub needs your location so it can automatically fill in where a water issue is happening."
+        }
       ]
     ]
   }

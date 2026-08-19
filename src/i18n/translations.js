@@ -139,6 +139,12 @@ export const translations = {
     "reportIssue.successTitle": "Report submitted!",
     "reportIssue.successMessage": "WASAC has been notified. Track progress anytime under My Reports.",
     "reportIssue.successButton": "View my reports",
+    "reportIssue.useMyLocation": "Use my current location",
+    "reportIssue.locating": "Finding your location…",
+    "reportIssue.locationPermissionTitle": "Location permission needed",
+    "reportIssue.locationPermissionMessage": "AquaHub needs access to your location to fill this in automatically. You can still type the location manually.",
+    "reportIssue.locationErrorTitle": "Could not get your location",
+    "reportIssue.locationErrorMessage": "Please try again, or type the location manually.",
 
     // My reports
     "myReports.title": "My reports",
@@ -163,6 +169,26 @@ export const translations = {
     "billing.due": "Due {date}",
     "billing.emptyTitle": "No bills yet",
     "billing.emptySubtitle": "Once WASAC issues your first bill, it will appear here with your payment history.",
+    "billing.payNow": "Pay now",
+
+    // Payment
+    "payment.title": "Pay bill",
+    "payment.subtitle": "Complete your payment via Mobile Money",
+    "payment.amountLabel": "Amount due",
+    "payment.periodLabel": "Billing period",
+    "payment.methodLabel": "Payment method",
+    "payment.phoneLabel": "Mobile Money phone number",
+    "payment.phonePlaceholder": "+250 7XX XXX XXX",
+    "payment.payButton": "Pay with {provider}",
+    "payment.processingTitle": "Processing payment…",
+    "payment.processingMessage": "Please wait while we confirm your Mobile Money payment.",
+    "payment.missingPhoneTitle": "Missing phone number",
+    "payment.missingPhoneMessage": "Please enter the phone number to pay from.",
+    "payment.successTitle": "Payment successful!",
+    "payment.successMessage": "Your bill has been marked as paid.",
+    "payment.successButton": "Done",
+    "payment.errorTitle": "Payment failed",
+    "payment.errorMessage": "Something went wrong. Please try again.",
 
     // Notifications
     "notifications.title": "Notifications",
@@ -318,6 +344,12 @@ export const translations = {
     "reportIssue.successTitle": "Raporo yoherejwe!",
     "reportIssue.successMessage": "WASAC yamenyeshejwe. Kurikirana aho bigeze igihe cyose muri 'Raporo zanjye'.",
     "reportIssue.successButton": "Reba raporo zanjye",
+    "reportIssue.useMyLocation": "Koresha aho ndi ubu",
+    "reportIssue.locating": "Turimo gushaka aho uri…",
+    "reportIssue.locationPermissionTitle": "Uruhushya rw'aho uri rukenewe",
+    "reportIssue.locationPermissionMessage": "AquaHub ikeneye kumenya aho uri kugira ngo yuzuze iyi mwanya ubwayo. Ushobora nanone kuyandika ubwawe.",
+    "reportIssue.locationErrorTitle": "Ntibyakunze kubona aho uri",
+    "reportIssue.locationErrorMessage": "Ongera ugerageze, cyangwa wandike aho biherereye ubwawe.",
 
     // My reports
     "myReports.title": "Raporo zanjye",
@@ -342,6 +374,26 @@ export const translations = {
     "billing.due": "Igomba kwishyurwa {date}",
     "billing.emptyTitle": "Nta fagitire irahaba",
     "billing.emptySubtitle": "Igihe WASAC izatanga fagitire yawe ya mbere, izagaragara hano n'amateka yo kwishyura.",
+    "billing.payNow": "Ishyura nonaha",
+
+    // Payment
+    "payment.title": "Ishyura fagitire",
+    "payment.subtitle": "Rangiza kwishyura ukoresheje Mobile Money",
+    "payment.amountLabel": "Amafaranga agomba kwishyurwa",
+    "payment.periodLabel": "Igihe cy'ifagitire",
+    "payment.methodLabel": "Uburyo bwo kwishyura",
+    "payment.phoneLabel": "Numero ya Mobile Money",
+    "payment.phonePlaceholder": "+250 7XX XXX XXX",
+    "payment.payButton": "Ishyura na {provider}",
+    "payment.processingTitle": "Kwishyura birimo gutunganywa…",
+    "payment.processingMessage": "Tegereza mu gihe twemeza ubwishyu bwawe bwa Mobile Money.",
+    "payment.missingPhoneTitle": "Numero ya telefoni ibuze",
+    "payment.missingPhoneMessage": "Andika numero uzakoresha kwishyura.",
+    "payment.successTitle": "Kwishyura byagenze neza!",
+    "payment.successMessage": "Fagitire yawe yashyizweho ko yishyuwe.",
+    "payment.successButton": "Byarangiye",
+    "payment.errorTitle": "Kwishyura ntibyakunze",
+    "payment.errorMessage": "Hari ikibazo cyabaye. Ongera ugerageze.",
 
     // Notifications
     "notifications.title": "Amakuru",

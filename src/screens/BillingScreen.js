@@ -12,15 +12,17 @@ import StatusPill from "../components/StatusPill";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
-function BillRow({ item, index, t }) {
+function BillRow({ item, index, t, onPay }) {
   const scale = useSharedValue(1);
   const style = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+  const isUnpaid = item.status !== "Paid";
   return (
     <AnimatedPressable
       entering={FadeInDown.delay(index * 70).duration(400)}
       style={[styles.billRow, style]}
       onPressIn={() => (scale.value = withSpring(0.98, { damping: 18, stiffness: 300 }))}
       onPressOut={() => (scale.value = withSpring(1, { damping: 14, stiffness: 220 }))}
+      onPress={isUnpaid ? () => onPay(item) : undefined}
     >
       <View style={styles.billIconWrap}>
         <Ionicons name="receipt-outline" size={20} color={colors.mint} />
@@ -31,7 +33,13 @@ function BillRow({ item, index, t }) {
       </View>
       <View style={{ alignItems: "flex-end", gap: 6 }}>
         <Text style={styles.amount}>{Number(item.amountDue).toLocaleString()} {t("common.rwf")}</Text>
-        <StatusPill status={item.status === "Paid" ? "Resolved" : "Pending"} size="sm" />
+        {isUnpaid ? (
+          <TouchableOpacity style={styles.payButton} onPress={() => onPay(item)}>
+            <Text style={styles.payButtonText}>{t("billing.payNow")}</Text>
+          </TouchableOpacity>
+        ) : (
+          <StatusPill status="Resolved" size="sm" />
+        )}
       </View>
     </AnimatedPressable>
   );
@@ -74,7 +82,9 @@ export default function BillingScreen({ navigation }) {
             subtitle={t("billing.emptySubtitle")}
           />
         }
-        renderItem={({ item, index }) => <BillRow item={item} index={index} t={t} />}
+        renderItem={({ item, index }) => (
+          <BillRow item={item} index={index} t={t} onPay={(bill) => navigation.navigate("Payment", { bill })} />
+        )}
       />
     </SafeAreaView>
   );
@@ -101,4 +111,6 @@ const styles = StyleSheet.create({
   period: { fontSize: 15, fontFamily: fonts.extrabold, color: colors.white },
   due: { fontSize: 12, fontFamily: fonts.medium, color: colors.mutedLight, marginTop: 3 },
   amount: { fontSize: 15, fontFamily: fonts.extrabold, color: colors.white },
+  payButton: { backgroundColor: colors.mint, paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.pill },
+  payButtonText: { color: colors.navy, fontFamily: fonts.bold, fontSize: 11 },
 });

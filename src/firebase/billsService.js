@@ -1,5 +1,5 @@
 // src/firebase/billsService.js
-import { collection, query, where, onSnapshot, addDoc, serverTimestamp } from "firebase/firestore";
+import { collection, query, where, onSnapshot, addDoc, doc, updateDoc, serverTimestamp } from "firebase/firestore";
 import { db } from "./config";
 import { sortByCreatedAtDesc } from "../utils/sortByCreatedAt";
 
@@ -25,5 +25,16 @@ export async function createBill({ userId, period, amountDue, dueDate }) {
     status: "Unpaid",
     dueDate,
     createdAt: serverTimestamp(),
+  });
+}
+
+// Marks a bill as paid in full via MTN MoMo (simulated payment processor —
+// see PaymentScreen). Writes a real Firestore update; only the "processor"
+// step is simulated, the resulting Paid status is real data.
+export async function payBill(billId, amountDue) {
+  return updateDoc(doc(db, "bills", billId), {
+    amountPaid: amountDue,
+    status: "Paid",
+    paidAt: serverTimestamp(),
   });
 }

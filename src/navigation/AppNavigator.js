@@ -19,6 +19,7 @@ import ForgotPasswordScreen from "../screens/ForgotPasswordScreen";
 
 import CustomerDashboardScreen from "../screens/CustomerDashboardScreen";
 import BillingScreen from "../screens/BillingScreen";
+import PaymentScreen from "../screens/PaymentScreen";
 import ReportIssueScreen from "../screens/ReportIssueScreen";
 import MyReportsScreen from "../screens/MyReportsScreen";
 import ReportDetailScreen from "../screens/ReportDetailScreen";
@@ -85,6 +86,7 @@ function CustomerNavigator() {
     <RootStack.Navigator screenOptions={screenOptions}>
       <RootStack.Screen name="CustomerTabs" component={CustomerTabs} />
       <RootStack.Screen name="Billing" component={BillingScreen} />
+      <RootStack.Screen name="Payment" component={PaymentScreen} />
       <RootStack.Screen name="ReportIssue" component={ReportIssueScreen} />
       <RootStack.Screen name="MyReports" component={MyReportsScreen} />
       <RootStack.Screen name="ReportDetail" component={ReportDetailScreen} />

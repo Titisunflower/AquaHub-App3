@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { View, Text, StyleSheet, SafeAreaView, ScrollView, Image, Alert, TouchableOpacity } from "react-native";
 import * as ImagePicker from "expo-image-picker";
+import * as Location from "expo-location";
 import { Ionicons } from "@expo/vector-icons";
 import Animated, { FadeInDown, FadeIn } from "react-native-reanimated";
 import InputField from "../components/InputField";
@@ -24,6 +25,33 @@ export default function ReportIssueScreen({ navigation, route }) {
   const [photoUri, setPhotoUri] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
+  const [locating, setLocating] = useState(false);
+
+  async function useMyLocation() {
+    const permission = await Location.requestForegroundPermissionsAsync();
+    if (!permission.granted) {
+      Alert.alert(t("reportIssue.locationPermissionTitle"), t("reportIssue.locationPermissionMessage"));
+      return;
+    }
+    setLocating(true);
+    try {
+      const position = await Location.getCurrentPositionAsync({});
+      const [place] = await Location.reverseGeocodeAsync({
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+      });
+      if (place) {
+        const parts = [place.name, place.street, place.district || place.subregion, place.city].filter(Boolean);
+        setLocation([...new Set(parts)].join(", "));
+      } else {
+        setLocation(`${position.coords.latitude.toFixed(5)}, ${position.coords.longitude.toFixed(5)}`);
+      }
+    } catch (error) {
+      Alert.alert(t("reportIssue.locationErrorTitle"), t("reportIssue.locationErrorMessage"));
+    } finally {
+      setLocating(false);
+    }
+  }
 
   async function pickFromGallery() {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -87,6 +115,12 @@ export default function ReportIssueScreen({ navigation, route }) {
         <Animated.View entering={FadeInDown.delay(100).duration(400)}>
           <InputField label={t("reportIssue.whatLabel")} placeholder={t("reportIssue.whatPlaceholder")} value={title} onChangeText={setTitle} />
           <InputField label={t("reportIssue.locationLabel")} placeholder={t("reportIssue.locationPlaceholder")} value={location} onChangeText={setLocation} />
+          <TouchableOpacity style={styles.locationButton} onPress={useMyLocation} disabled={locating} activeOpacity={0.7}>
+            <Ionicons name="locate-outline" size={15} color={colors.mint} />
+            <Text style={styles.locationButtonText}>
+              {locating ? t("reportIssue.locating") : t("reportIssue.useMyLocation")}
+            </Text>
+          </TouchableOpacity>
           <InputField
             label={t("reportIssue.descriptionLabel")}
             placeholder={t("reportIssue.descriptionPlaceholder")}
@@ -150,6 +184,11 @@ const styles = StyleSheet.create({
   },
   title: { fontSize: 21, fontFamily: fonts.extrabold, color: colors.white },
   subtitle: { fontSize: 12.5, fontFamily: fonts.medium, color: colors.muted, marginTop: 3 },
+  locationButton: {
+    flexDirection: "row", alignItems: "center", alignSelf: "flex-start",
+    marginTop: -12, marginBottom: 18, gap: 6,
+  },
+  locationButtonText: { color: colors.mint, fontFamily: fonts.bold, fontSize: 12 },
   photoLabel: { fontSize: 13, fontFamily: fonts.bold, color: colors.mint, marginBottom: 12 },
   photoButtonsRow: { flexDirection: "row", justifyContent: "space-between" },
   photoButton: {

@@ -10,6 +10,7 @@ import StatusPill from "../components/StatusPill";
 import SuccessOverlay from "../components/SuccessOverlay";
 import { updateReportStatus } from "../firebase/reportsService";
 import { getUserProfile } from "../firebase/usersService";
+import { sendPushNotification } from "../services/pushNotifications";
 import { colors, radius, fonts } from "../theme/colors";
 import { formatDate } from "../utils/formatDate";
 
@@ -44,6 +45,13 @@ export default function AdminReportDetailScreen({ route, navigation }) {
     setSaving(true);
     try {
       await updateReportStatus(report.id, status, note);
+      if (customer?.expoPushToken && status !== report.status) {
+        sendPushNotification(
+          customer.expoPushToken,
+          "AquaHub — report update",
+          `Your report "${report.title}" is now ${status}.`
+        ).catch(() => {});
+      }
       setShowSuccess(true);
     } catch (error) {
       Alert.alert("Could not update", error.message || "Please try again.");
