@@ -21,6 +21,8 @@ import CustomerDashboardScreen from "../screens/CustomerDashboardScreen";
 import BillingScreen from "../screens/BillingScreen";
 import PaymentScreen from "../screens/PaymentScreen";
 import ReportIssueScreen from "../screens/ReportIssueScreen";
+import MapLocationPickerScreen from "../screens/MapLocationPickerScreen";
+import CellRoadPickerScreen from "../screens/CellRoadPickerScreen";
 import MyReportsScreen from "../screens/MyReportsScreen";
 import ReportDetailScreen from "../screens/ReportDetailScreen";
 import NotificationsScreen from "../screens/NotificationsScreen";
@@ -88,6 +90,8 @@ function CustomerNavigator() {
       <RootStack.Screen name="Billing" component={BillingScreen} />
       <RootStack.Screen name="Payment" component={PaymentScreen} />
       <RootStack.Screen name="ReportIssue" component={ReportIssueScreen} />
+      <RootStack.Screen name="MapLocationPicker" component={MapLocationPickerScreen} />
+      <RootStack.Screen name="CellRoadPicker" component={CellRoadPickerScreen} />
       <RootStack.Screen name="MyReports" component={MyReportsScreen} />
       <RootStack.Screen name="ReportDetail" component={ReportDetailScreen} />
       <RootStack.Screen name="Profile" component={ProfileScreen} />

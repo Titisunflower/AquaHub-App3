@@ -11,6 +11,7 @@ import SuccessOverlay from "../components/SuccessOverlay";
 import { updateReportStatus } from "../firebase/reportsService";
 import { getUserProfile } from "../firebase/usersService";
 import { sendPushNotification } from "../services/pushNotifications";
+import { sendStatusUpdateEmail } from "../services/emailNotifications";
 import { colors, radius, fonts } from "../theme/colors";
 import { formatDate } from "../utils/formatDate";
 
@@ -45,12 +46,23 @@ export default function AdminReportDetailScreen({ route, navigation }) {
     setSaving(true);
     try {
       await updateReportStatus(report.id, status, note);
-      if (customer?.expoPushToken && status !== report.status) {
-        sendPushNotification(
-          customer.expoPushToken,
-          "AquaHub — report update",
-          `Your report "${report.title}" is now ${status}.`
-        ).catch(() => {});
+      if (status !== report.status) {
+        if (customer?.expoPushToken) {
+          sendPushNotification(
+            customer.expoPushToken,
+            "AquaHub — report update",
+            `Your report "${report.title}" is now ${status}.`
+          ).catch(() => {});
+        }
+        if (customer?.email) {
+          sendStatusUpdateEmail({
+            toEmail: customer.email,
+            toName: customer.fullName,
+            reportTitle: report.title,
+            status,
+            note,
+          }).catch(() => {});
+        }
       }
       setShowSuccess(true);
     } catch (error) {

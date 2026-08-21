@@ -51,6 +51,20 @@ That's it — photo uploads go to Cloudinary for free, while accounts, reports, 
 
 ---
 
+## Step 2c — Set up EmailJS (for email notifications, optional)
+
+Customers get real push notifications automatically. To also send them an email whenever WASAC updates a report:
+
+1. Go to **https://www.emailjs.com** and sign up free (just your email + name, no credit card).
+2. **Email Services** → add a service (e.g. connect your Gmail) → copy its **Service ID**.
+3. **Email Templates** → create a new template using these variable names (so the app's data fills them in correctly): `{{to_email}}`, `{{to_name}}`, `{{report_title}}`, `{{status}}`, `{{note}}`. Copy its **Template ID**.
+4. **Account** → **General** → copy your **Public Key**.
+5. Open **`src/services/emailNotifications.js`** and paste all three values into the constants near the top of the file.
+
+Until you do this, the app quietly skips sending emails (push notifications still work either way) — so it's safe to leave for later if you're short on time.
+
+---
+
 ## Step 3 — Run the app
 
 Back in your terminal, run:

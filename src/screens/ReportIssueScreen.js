@@ -1,5 +1,5 @@
 // src/screens/ReportIssueScreen.js
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { View, Text, StyleSheet, SafeAreaView, ScrollView, Image, Alert, TouchableOpacity } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import * as Location from "expo-location";
@@ -12,6 +12,7 @@ import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
 import { createReport } from "../firebase/reportsService";
 import { uploadReportPhoto } from "../services/cloudinaryService";
+import { searchPlaces } from "../services/locationSearch";
 import { isReportFormValid } from "../utils/validateReportForm";
 import { colors, radius, fonts } from "../theme/colors";
 
@@ -26,6 +27,52 @@ export default function ReportIssueScreen({ navigation, route }) {
   const [submitting, setSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const [locating, setLocating] = useState(false);
+  const [searchResults, setSearchResults] = useState([]);
+  const [searching, setSearching] = useState(false);
+  const searchTimer = useRef(null);
+
+  function onLocationChange(text) {
+    setLocation(text);
+    if (searchTimer.current) clearTimeout(searchTimer.current);
+    if (text.trim().length < 3) {
+      setSearchResults([]);
+      return;
+    }
+    searchTimer.current = setTimeout(async () => {
+      setSearching(true);
+      try {
+        const results = await searchPlaces(text);
+        setSearchResults(results);
+      } catch (error) {
+        setSearchResults([]);
+      } finally {
+        setSearching(false);
+      }
+    }, 500);
+  }
+
+  function pickSearchResult(result) {
+    setLocation(result.label);
+    setSearchResults([]);
+  }
+
+  function openMapPicker() {
+    navigation.navigate("MapLocationPicker", {
+      onConfirm: (address) => {
+        setLocation(address);
+        setSearchResults([]);
+      },
+    });
+  }
+
+  function openCellRoadPicker() {
+    navigation.navigate("CellRoadPicker", {
+      onConfirm: (address) => {
+        setLocation(address);
+        setSearchResults([]);
+      },
+    });
+  }
 
   async function useMyLocation() {
     const permission = await Location.requestForegroundPermissionsAsync();
@@ -46,6 +93,7 @@ export default function ReportIssueScreen({ navigation, route }) {
       } else {
         setLocation(`${position.coords.latitude.toFixed(5)}, ${position.coords.longitude.toFixed(5)}`);
       }
+      setSearchResults([]);
     } catch (error) {
       Alert.alert(t("reportIssue.locationErrorTitle"), t("reportIssue.locationErrorMessage"));
     } finally {
@@ -114,13 +162,45 @@ export default function ReportIssueScreen({ navigation, route }) {
 
         <Animated.View entering={FadeInDown.delay(100).duration(400)}>
           <InputField label={t("reportIssue.whatLabel")} placeholder={t("reportIssue.whatPlaceholder")} value={title} onChangeText={setTitle} />
-          <InputField label={t("reportIssue.locationLabel")} placeholder={t("reportIssue.locationPlaceholder")} value={location} onChangeText={setLocation} />
-          <TouchableOpacity style={styles.locationButton} onPress={useMyLocation} disabled={locating} activeOpacity={0.7}>
-            <Ionicons name="locate-outline" size={15} color={colors.mint} />
-            <Text style={styles.locationButtonText}>
-              {locating ? t("reportIssue.locating") : t("reportIssue.useMyLocation")}
-            </Text>
-          </TouchableOpacity>
+          <InputField
+            label={t("reportIssue.locationLabel")}
+            placeholder={t("reportIssue.locationSearchPlaceholder")}
+            value={location}
+            onChangeText={onLocationChange}
+          />
+          {searching ? (
+            <Text style={styles.locationHint}>{t("reportIssue.searchingLocations")}</Text>
+          ) : searchResults.length > 0 ? (
+            <View style={styles.resultsBox}>
+              {searchResults.map((result) => (
+                <TouchableOpacity
+                  key={result.id}
+                  style={styles.resultRow}
+                  onPress={() => pickSearchResult(result)}
+                  activeOpacity={0.7}
+                >
+                  <Ionicons name="location-outline" size={14} color={colors.mint} />
+                  <Text style={styles.resultText} numberOfLines={2}>{result.label}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          ) : null}
+          <View style={styles.locationActionsRow}>
+            <TouchableOpacity style={styles.locationButton} onPress={useMyLocation} disabled={locating} activeOpacity={0.7}>
+              <Ionicons name="locate-outline" size={15} color={colors.mint} />
+              <Text style={styles.locationButtonText}>
+                {locating ? t("reportIssue.locating") : t("reportIssue.useMyLocation")}
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.locationButton} onPress={openMapPicker} activeOpacity={0.7}>
+              <Ionicons name="map-outline" size={15} color={colors.mint} />
+              <Text style={styles.locationButtonText}>{t("reportIssue.chooseOnMap")}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.locationButton} onPress={openCellRoadPicker} activeOpacity={0.7}>
+              <Ionicons name="list-outline" size={15} color={colors.mint} />
+              <Text style={styles.locationButtonText}>{t("reportIssue.pickCellRoad")}</Text>
+            </TouchableOpacity>
+          </View>
           <InputField
             label={t("reportIssue.descriptionLabel")}
             placeholder={t("reportIssue.descriptionPlaceholder")}
@@ -184,11 +264,23 @@ const styles = StyleSheet.create({
   },
   title: { fontSize: 21, fontFamily: fonts.extrabold, color: colors.white },
   subtitle: { fontSize: 12.5, fontFamily: fonts.medium, color: colors.muted, marginTop: 3 },
+  locationActionsRow: {
+    flexDirection: "row", flexWrap: "wrap", marginTop: -12, marginBottom: 18, gap: 14,
+  },
   locationButton: {
-    flexDirection: "row", alignItems: "center", alignSelf: "flex-start",
-    marginTop: -12, marginBottom: 18, gap: 6,
+    flexDirection: "row", alignItems: "center", gap: 6,
   },
   locationButtonText: { color: colors.mint, fontFamily: fonts.bold, fontSize: 12 },
+  locationHint: { color: colors.muted, fontFamily: fonts.medium, fontSize: 11.5, marginTop: -14, marginBottom: 14 },
+  resultsBox: {
+    backgroundColor: colors.surface, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border,
+    marginTop: -14, marginBottom: 14, overflow: "hidden",
+  },
+  resultRow: {
+    flexDirection: "row", alignItems: "flex-start", gap: 8, paddingHorizontal: 12, paddingVertical: 10,
+    borderBottomWidth: 1, borderBottomColor: colors.border,
+  },
+  resultText: { flex: 1, color: colors.white, fontFamily: fonts.medium, fontSize: 12.5, lineHeight: 17 },
   photoLabel: { fontSize: 13, fontFamily: fonts.bold, color: colors.mint, marginBottom: 12 },
   photoButtonsRow: { flexDirection: "row", justifyContent: "space-between" },
   photoButton: {
